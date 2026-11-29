@@ -89,6 +89,19 @@ as $$
   update public.profiles set must_change_password = false where id = auth.uid();
 $$;
 
+-- Consulta mínima para o acesso automático que evita a pausa do projeto. Não devolve dados de clientes.
+create or replace function public.ping()
+returns boolean
+language sql
+volatile
+security definer
+set search_path = ''
+as $$
+  select count(*) >= 0 from public.galerias;
+$$;
+
+revoke execute on function public.ping() from public;
+grant execute on function public.ping() to anon, authenticated;
 revoke execute on function public.is_admin() from public, anon;
 revoke execute on function public.finalizar_galeria(uuid, text) from public, anon;
 revoke execute on function public.senha_alterada() from public, anon;

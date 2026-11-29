@@ -1,10 +1,10 @@
 name: Manter Supabase ativo
 
-# O plano gratuito do Supabase pausa o projeto depois de 7 dias sem uso.
-# Este acesso automático, duas vezes por semana, evita a pausa.
+# O plano gratuito do Supabase pausa projetos com pouco uso.
+# Uma vez por dia, faz uma consulta de verdade no banco (função ping) e acusa erro se não responder.
 on:
   schedule:
-    - cron: '0 12 * * 1,4'
+    - cron: '17 12 * * *'
   workflow_dispatch:
 
 permissions: {}
@@ -15,6 +15,4 @@ jobs:
     steps:
       - name: Acessar o banco
         run: |
-          curl -sS -o /dev/null -w "Supabase respondeu %{http_code}\n" \
-            "https://prwslwhafpqzelukuknu.supabase.co/rest/v1/galerias?select=id&limit=1" \
-            -H "apikey: sb_publishable_AJpc5jBjgzdcCrZ0A_ONMA_791ZtpVx"
+          curl -sS --fail-with-body --retry 4 --retry-delay 20 --retry-all-errors -X POST             "https://prwslwhafpqzelukuknu.supabase.co/rest/v1/rpc/ping"             -H "apikey: sb_publishable_AJpc5jBjgzdcCrZ0A_ONMA_791ZtpVx"             -H "Content-Type: application/json" -d '{}'
