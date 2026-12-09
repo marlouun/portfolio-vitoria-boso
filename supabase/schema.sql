@@ -118,6 +118,9 @@ grant update (nome, telefone) on public.profiles to authenticated;
 grant insert, update, delete on public.galerias to authenticated;
 grant insert, delete on public.fotos to authenticated;
 grant update (selecionada) on public.fotos to authenticated;
+-- A função "admin" usa a chave interna (service_role). Projetos criados sem liberar tabelas novas
+-- automaticamente não dão esse acesso sozinhos.
+grant select, insert, update, delete on public.profiles, public.galerias, public.fotos to service_role;
 
 -- Regras por linha (RLS) ------------------------------------------------------
 
