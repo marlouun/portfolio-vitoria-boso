@@ -1,18 +1,34 @@
 name: Manter Supabase ativo
 
-# O plano gratuito do Supabase pausa projetos com pouco uso.
-# Uma vez por dia, faz uma consulta de verdade no banco (função ping) e acusa erro se não responder.
+# O plano gratuito do Supabase pausa projetos com pouca atividade em 7 dias.
+# Segundo o Supabase, "algumas requisições ao banco por dia" costumam bastar, mas não há garantia.
+# A cada 4 horas (6 vezes por dia): consulta o banco (função ping) várias vezes, passando também pelo serviço de login,
+# e acusa erro se o banco não responder.
 on:
   schedule:
-    - cron: '17 12 * * *'
+    - cron: '17 */4 * * *'
   workflow_dispatch:
 
 permissions: {}
+
+env:
+  SUPABASE_URL: https://ctkcqwarocqrafaqnjko.supabase.co
+  SUPABASE_KEY: sb_publishable_rybKqgFDYKIGXKqWkPxo1Q_l9XuFNeq
 
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Acessar o banco
+      - name: Acessar o banco e o login
         run: |
-          curl -sS --fail-with-body --retry 4 --retry-delay 20 --retry-all-errors -X POST             "https://ctkcqwarocqrafaqnjko.supabase.co/rest/v1/rpc/ping"             -H "apikey: sb_publishable_rybKqgFDYKIGXKqWkPxo1Q_l9XuFNeq"             -H "Content-Type: application/json" -d '{}'
+          set -e
+          for i in 1 2 3; do
+            curl -sS --fail-with-body --retry 4 --retry-delay 20 --retry-all-errors -X POST \
+              "$SUPABASE_URL/rest/v1/rpc/ping" \
+              -H "apikey: $SUPABASE_KEY" -H "Content-Type: application/json" -d '{}'
+            echo
+            sleep 5
+          done
+          curl -sS --fail-with-body --retry 4 --retry-delay 20 --retry-all-errors \
+            "$SUPABASE_URL/auth/v1/settings" -H "apikey: $SUPABASE_KEY" -o /dev/null
+          echo "Login respondeu"
