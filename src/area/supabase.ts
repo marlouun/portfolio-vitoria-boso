@@ -1,8 +1,8 @@
 import { createClient } from '@supabase/supabase-js';
 
 // Chave pública (publishable): pode ficar no site. O que protege os dados são as regras do banco (RLS).
-const SUPABASE_URL = 'https://prwslwhafpqzelukuknu.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_AJpc5jBjgzdcCrZ0A_ONMA_791ZtpVx';
+const SUPABASE_URL = 'https://ctkcqwarocqrafaqnjko.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_rybKqgFDYKIGXKqWkPxo1Q_l9XuFNeq';
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 

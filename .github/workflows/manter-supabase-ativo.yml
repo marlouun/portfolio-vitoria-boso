@@ -15,4 +15,4 @@ jobs:
     steps:
       - name: Acessar o banco
         run: |
-          curl -sS --fail-with-body --retry 4 --retry-delay 20 --retry-all-errors -X POST             "https://prwslwhafpqzelukuknu.supabase.co/rest/v1/rpc/ping"             -H "apikey: sb_publishable_AJpc5jBjgzdcCrZ0A_ONMA_791ZtpVx"             -H "Content-Type: application/json" -d '{}'
+          curl -sS --fail-with-body --retry 4 --retry-delay 20 --retry-all-errors -X POST             "https://ctkcqwarocqrafaqnjko.supabase.co/rest/v1/rpc/ping"             -H "apikey: sb_publishable_rybKqgFDYKIGXKqWkPxo1Q_l9XuFNeq"             -H "Content-Type: application/json" -d '{}'
