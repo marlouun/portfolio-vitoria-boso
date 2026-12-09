@@ -12,8 +12,8 @@ on:
 permissions: {}
 
 env:
-  SUPABASE_URL: https://ctkcqwarocqrafaqnjko.supabase.co
-  SUPABASE_KEY: sb_publishable_rybKqgFDYKIGXKqWkPxo1Q_l9XuFNeq
+  SUPABASE_URL: https://prwslwhafpqzelukuknu.supabase.co
+  SUPABASE_KEY: sb_publishable_AJpc5jBjgzdcCrZ0A_ONMA_791ZtpVx
 
 jobs:
   ping:
